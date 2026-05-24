@@ -1,0 +1,30 @@
+{
+    "name": "merkushin/wp-styling",
+    "description": "Wp Styling plugin for WordPress",
+    "type": "project",
+    "license": "GPL-2.0-or-later",
+    "minimum-stability": "dev",
+    "autoload": {
+        "psr-4": {
+            "WpStyling\\": "src/"
+        }
+    },
+    "scripts": {
+        "post-create-project-cmd": [
+            "@php scripts/post-create-project.php"
+        ]
+    },
+    "authors": [
+        {
+            "name": "Dmitry Merkushin",
+            "email": "merkushin@gmail.com"
+        }
+    ],
+    "require": {
+        "merkushin/wpal": "dev-main",
+        "humbug/php-scoper": "^0.18.19"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "13.1.x-dev"
+    }
+}

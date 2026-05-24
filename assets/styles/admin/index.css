@@ -1,0 +1,790 @@
+/* -------------------------------------------------------
+   Modern WordPress Admin UI
+   More spacious version
+------------------------------------------------------- */
+
+:root {
+  --admin-bg: #f5f6f8;
+  --admin-surface: #ffffff;
+  --admin-surface-soft: #f9fafb;
+
+  --admin-border: #e5e7eb;
+  --admin-border-strong: #d1d5db;
+
+  --admin-text: #111827;
+  --admin-muted: #6b7280;
+
+  --admin-primary: #2563eb;
+  --admin-primary-hover: #1d4ed8;
+  --admin-primary-soft: #eff6ff;
+
+  --admin-danger: #dc2626;
+
+  --admin-radius-sm: 8px;
+  --admin-radius: 12px;
+  --admin-radius-lg: 16px;
+
+  --admin-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --admin-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+
+  --admin-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter,
+    Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+
+  --admin-font-size: 15px;
+  --admin-line-height: 1.55;
+}
+
+/* -------------------------------------------------------
+   Base
+------------------------------------------------------- */
+
+body.wp-admin {
+  background: var(--admin-bg);
+  color: var(--admin-text);
+  font-family: var(--admin-font);
+  font-size: var(--admin-font-size);
+  line-height: var(--admin-line-height);
+}
+
+#wpcontent {
+  padding-left: 32px;
+}
+
+.wrap {
+  margin: 34px auto 0;
+  max-width: 1440px;
+}
+
+.wrap h1,
+.wrap h2,
+.wrap h3 {
+  color: var(--admin-text);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+
+.wrap h1 {
+  font-size: 30px;
+  line-height: 1.2;
+  margin: 0 0 24px;
+}
+
+.wrap h2 {
+  font-size: 22px;
+  margin-top: 28px;
+}
+
+.wrap h3 {
+  font-size: 18px;
+}
+
+p {
+  line-height: var(--admin-line-height);
+}
+
+/* -------------------------------------------------------
+   Admin bar
+------------------------------------------------------- */
+
+#wpadminbar {
+  background: #111827;
+  box-shadow: none;
+}
+
+#wpadminbar .ab-item,
+#wpadminbar a.ab-item,
+#wpadminbar > #wp-toolbar span.ab-label {
+  color: #f9fafb;
+}
+
+#wpadminbar .ab-top-menu > li.hover > .ab-item,
+#wpadminbar.nojq .quicklinks .ab-top-menu > li > .ab-item:focus,
+#wpadminbar:not(.mobile) .ab-top-menu > li:hover > .ab-item,
+#wpadminbar:not(.mobile) .ab-top-menu > li > .ab-item:focus {
+  background: #1f2937;
+  color: #ffffff;
+}
+
+/* -------------------------------------------------------
+   Left menu
+------------------------------------------------------- */
+
+#adminmenuback,
+#adminmenuwrap,
+#adminmenu {
+  background: #111827;
+}
+
+#adminmenu {
+  padding-top: 12px;
+}
+
+#adminmenu div.wp-menu-image:before {
+  color: #9ca3af;
+}
+
+#adminmenu a {
+  color: #d1d5db;
+  font-size: 14px;
+}
+
+#adminmenu .wp-menu-arrow,
+#adminmenu .wp-menu-arrow div {
+  display: none;
+}
+
+#adminmenu li.menu-top {
+  margin: 4px 10px;
+  border-radius: 0;
+  overflow: visible;
+}
+
+#adminmenu li.menu-top > a.menu-top {
+  border-radius: var(--admin-radius-sm);
+  overflow: hidden;
+}
+
+#adminmenu .wp-menu-name {
+  padding-top: 9px;
+  padding-bottom: 9px;
+}
+
+#adminmenu li.menu-top:hover > a.menu-top,
+#adminmenu li.opensub > a.menu-top,
+#adminmenu li > a.menu-top:focus {
+  background: #1f2937;
+  color: #ffffff;
+}
+
+#adminmenu li.wp-has-current-submenu > a.wp-has-current-submenu,
+#adminmenu li.current > a.menu-top {
+  background: var(--admin-primary);
+  color: #ffffff;
+  border-radius: var(--admin-radius-sm);
+}
+
+#adminmenu li.wp-has-current-submenu div.wp-menu-image:before,
+#adminmenu li.current div.wp-menu-image:before {
+  color: #ffffff;
+}
+
+#adminmenu .wp-submenu {
+  background: #1f2937;
+  margin-left: 10px;
+  width: calc(100% - 20px);
+  min-width: 0;
+  box-sizing: border-box;
+  border-radius: 0 0 var(--admin-radius-sm) var(--admin-radius-sm);
+  padding: 8px 0;
+}
+
+#adminmenu .wp-submenu a {
+  color: #d1d5db;
+  font-size: 13px;
+  padding-top: 7px;
+  padding-bottom: 7px;
+}
+
+#adminmenu .wp-submenu a:hover,
+#adminmenu .wp-submenu a:focus,
+#adminmenu .wp-submenu li.current a {
+  color: #ffffff;
+}
+
+#collapse-button {
+  color: #9ca3af;
+}
+
+#collapse-button:hover {
+  color: #ffffff;
+}
+
+.folded #adminmenu li.menu-top {
+  margin: 0;
+}
+
+.folded #adminmenu li.menu-top > a.menu-top {
+  border-radius: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.folded #adminmenu li.wp-has-current-submenu > a.wp-has-current-submenu,
+.folded #adminmenu li.current > a.menu-top {
+  border-radius: 0;
+}
+
+.folded #adminmenu div.wp-menu-image {
+  width: 36px;
+  float: none;
+  margin: 0 auto;
+}
+
+.folded #adminmenu div.wp-menu-image:before {
+  width: 36px;
+  text-align: center;
+}
+
+.folded #adminmenu .wp-submenu {
+  margin-left: 0;
+  width: auto;
+}
+
+/* -------------------------------------------------------
+   Notices
+------------------------------------------------------- */
+
+.notice,
+div.error,
+div.updated {
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-left-width: 4px;
+  border-radius: var(--admin-radius);
+  box-shadow: var(--admin-shadow-sm);
+  padding: 14px 18px;
+  margin-top: 18px;
+  margin-bottom: 18px;
+}
+
+.notice p {
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.notice-success {
+  border-left-color: #16a34a;
+}
+
+.notice-warning {
+  border-left-color: #f59e0b;
+}
+
+.notice-error,
+div.error {
+  border-left-color: var(--admin-danger);
+}
+
+.notice-info {
+  border-left-color: var(--admin-primary);
+}
+
+/* -------------------------------------------------------
+   Cards / postboxes
+------------------------------------------------------- */
+
+.postbox,
+.card,
+.stuffbox,
+.metabox-holder .postbox,
+#dashboard-widgets .postbox {
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--admin-radius-lg);
+  box-shadow: var(--admin-shadow-sm);
+  overflow: hidden;
+}
+
+.card {
+  padding: 22px;
+  max-width: 860px;
+}
+
+.postbox .hndle,
+.postbox-header {
+  border-bottom: 1px solid var(--admin-border);
+  background: var(--admin-surface-soft);
+  padding: 14px 18px;
+}
+
+.postbox .hndle,
+.postbox-header h2 {
+  font-weight: 650;
+  color: var(--admin-text);
+}
+
+.postbox .inside,
+.inside {
+  color: var(--admin-text);
+  padding: 18px;
+}
+
+#dashboard-widgets .inside {
+  padding: 18px;
+}
+
+/* -------------------------------------------------------
+   Tables
+------------------------------------------------------- */
+
+.wp-list-table {
+  border: 1px solid var(--admin-border);
+  border-radius: var(--admin-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--admin-shadow-sm);
+  background: var(--admin-surface);
+  font-size: 14px;
+}
+
+.wp-list-table thead th,
+.wp-list-table tfoot th {
+  background: var(--admin-surface-soft);
+  color: var(--admin-muted);
+  font-size: 12px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--admin-border);
+}
+
+.wp-list-table td,
+.wp-list-table th {
+  border-bottom: 1px solid var(--admin-border);
+  padding-top: 13px;
+  padding-bottom: 13px;
+}
+
+.wp-list-table tr:last-child td,
+.wp-list-table tr:last-child th {
+  border-bottom: none;
+}
+
+.wp-list-table tbody tr:hover {
+  background: #f9fafb;
+}
+
+.alternate,
+.striped > tbody > :nth-child(odd),
+ul.striped > :nth-child(odd) {
+  background: #ffffff;
+}
+
+.row-actions {
+  color: var(--admin-muted);
+  font-size: 13px;
+}
+
+/* More space above/below table controls */
+
+.tablenav {
+  margin: 16px 0;
+  min-height: 42px;
+}
+
+.tablenav .actions {
+  padding-top: 0;
+}
+
+.subsubsub {
+  margin: 0 0 16px;
+}
+
+.subsubsub a {
+  color: var(--admin-muted);
+  font-size: 14px;
+}
+
+.subsubsub a.current {
+  color: var(--admin-text);
+  font-weight: 650;
+}
+
+/* -------------------------------------------------------
+   Forms
+------------------------------------------------------- */
+
+.form-table {
+  border-collapse: separate;
+  border-spacing: 0 8px;
+}
+
+.form-table th {
+  color: var(--admin-text);
+  font-weight: 650;
+  padding-top: 22px;
+  padding-bottom: 22px;
+}
+
+.form-table td {
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+
+label {
+  font-size: 14px;
+}
+
+.description,
+.form-table .description,
+.help,
+p.help {
+  color: var(--admin-muted);
+  font-size: 14px;
+  line-height: 1.55;
+  margin-top: 8px;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="url"],
+input[type="number"],
+input[type="search"],
+input[type="tel"],
+input[type="date"],
+input[type="datetime-local"],
+textarea,
+body.wp-admin select,
+body.wp-admin .form-table select,
+body.wp-admin .tablenav .actions select {
+  border: 1px solid var(--admin-border-strong);
+  border-radius: var(--admin-radius-sm);
+  background-color: #ffffff;
+  color: var(--admin-text);
+  box-shadow: none;
+  min-height: 40px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+textarea {
+  padding: 11px 13px;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="url"],
+input[type="number"],
+input[type="search"],
+input[type="tel"],
+input[type="date"],
+input[type="datetime-local"] {
+  padding: 0 12px;
+}
+
+/* Better select styling */
+
+body.wp-admin select,
+body.wp-admin .form-table select,
+body.wp-admin .tablenav .actions select {
+  appearance: none;
+  -webkit-appearance: none;
+  max-width: 100%;
+  padding: 0 38px 0 12px;
+
+  background-image:
+    linear-gradient(45deg, transparent 50%, #6b7280 50%),
+    linear-gradient(135deg, #6b7280 50%, transparent 50%);
+  background-position:
+    calc(100% - 18px) 17px,
+    calc(100% - 13px) 17px;
+  background-size:
+    5px 5px,
+    5px 5px;
+  background-repeat: no-repeat;
+}
+
+body.wp-admin select:hover,
+body.wp-admin .form-table select:hover,
+body.wp-admin .tablenav .actions select:hover {
+  border-color: #9ca3af;
+  background-color: #f9fafb;
+}
+
+body.wp-admin select:disabled,
+body.wp-admin .form-table select:disabled,
+body.wp-admin .tablenav .actions select:disabled {
+  color: #9ca3af;
+  background-color: #f3f4f6;
+  cursor: not-allowed;
+}
+
+/* WordPress sometimes uses .regular-text / .large-text widths */
+
+.regular-text {
+  min-height: 40px;
+}
+
+.large-text {
+  width: 100%;
+}
+
+/* Focus */
+
+input:focus,
+textarea:focus,
+body.wp-admin select:focus,
+body.wp-admin .form-table select:focus,
+body.wp-admin .tablenav .actions select:focus {
+  border-color: var(--admin-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+  outline: none;
+}
+
+/* Checkboxes / radios: subtle improvement */
+
+input[type="checkbox"],
+input[type="radio"] {
+  border-color: var(--admin-border-strong);
+  box-shadow: none;
+}
+
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
+  border-color: var(--admin-primary);
+}
+
+input[type="checkbox"]:focus,
+input[type="radio"]:focus {
+  border-color: var(--admin-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+/* -------------------------------------------------------
+   Buttons
+------------------------------------------------------- */
+
+.wp-core-ui .button,
+.wp-core-ui .button-secondary {
+  border: 1px solid var(--admin-border-strong);
+  border-radius: var(--admin-radius-sm);
+  background: #ffffff;
+  color: var(--admin-text);
+  box-shadow: var(--admin-shadow-sm);
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.wp-core-ui .button:hover,
+.wp-core-ui .button-secondary:hover {
+  border-color: #9ca3af;
+  background: #f9fafb;
+  color: var(--admin-text);
+}
+
+.wp-core-ui .button-primary {
+  border-color: var(--admin-primary);
+  background: var(--admin-primary);
+  color: #ffffff;
+  box-shadow: var(--admin-shadow-sm);
+}
+
+.wp-core-ui .button-primary:hover,
+.wp-core-ui .button-primary:focus {
+  border-color: var(--admin-primary-hover);
+  background: var(--admin-primary-hover);
+  color: #ffffff;
+}
+
+.wp-core-ui .button-link-delete {
+  color: var(--admin-danger);
+}
+
+/* Page title action button */
+
+.wrap .page-title-action {
+  border-radius: var(--admin-radius-sm);
+  padding: 7px 13px;
+  top: -4px;
+  font-size: 14px;
+}
+
+/* -------------------------------------------------------
+   Tabs
+------------------------------------------------------- */
+
+.nav-tab-wrapper {
+  border-bottom: 1px solid var(--admin-border);
+  margin-bottom: 24px;
+}
+
+.nav-tab {
+  border: 1px solid transparent;
+  border-radius: var(--admin-radius-sm) var(--admin-radius-sm) 0 0;
+  background: transparent;
+  color: var(--admin-muted);
+  padding: 10px 16px;
+  font-size: 14px;
+}
+
+.nav-tab:hover {
+  background: #ffffff;
+  color: var(--admin-text);
+}
+
+.nav-tab-active,
+.nav-tab-active:focus,
+.nav-tab-active:hover {
+  background: #ffffff;
+  border-color: var(--admin-border);
+  border-bottom-color: #ffffff;
+  color: var(--admin-text);
+}
+
+/* -------------------------------------------------------
+   Editor / Gutenberg surrounding UI
+------------------------------------------------------- */
+
+.block-editor-page {
+  background: #ffffff;
+}
+
+.edit-post-header,
+.edit-site-header {
+  box-shadow: none;
+  border-bottom: 1px solid var(--admin-border);
+}
+
+.interface-interface-skeleton__sidebar,
+.interface-complementary-area {
+  border-color: var(--admin-border);
+}
+
+.components-panel,
+.components-panel__body {
+  border-color: var(--admin-border);
+}
+
+.components-button.is-primary {
+  background: var(--admin-primary);
+  box-shadow: none;
+  border-radius: var(--admin-radius-sm);
+}
+
+.components-button.is-primary:hover {
+  background: var(--admin-primary-hover);
+}
+
+/* -------------------------------------------------------
+   Media modal
+------------------------------------------------------- */
+
+.media-modal-content {
+  border-radius: var(--admin-radius-lg);
+  overflow: hidden;
+}
+
+.media-frame-title,
+.media-frame-router,
+.media-frame-content,
+.media-frame-toolbar {
+  border-color: var(--admin-border);
+}
+
+/* -------------------------------------------------------
+   Dashboard
+------------------------------------------------------- */
+
+#dashboard-widgets .postbox-container {
+  padding-right: 22px;
+}
+
+#dashboard-widgets h2,
+#dashboard-widgets h3,
+#dashboard_quick_press .drafts h2 {
+  font-size: 16px;
+}
+
+/* -------------------------------------------------------
+   Plugins / themes
+------------------------------------------------------- */
+
+.plugin-card {
+  border: 1px solid var(--admin-border);
+  border-radius: var(--admin-radius-lg);
+  box-shadow: var(--admin-shadow-sm);
+  overflow: hidden;
+}
+
+.theme {
+  border-radius: var(--admin-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--admin-shadow-sm);
+  border-color: var(--admin-border);
+}
+
+.theme-browser .theme .theme-name {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+/* -------------------------------------------------------
+   Misc cleanups
+------------------------------------------------------- */
+
+.search-box input[name="s"],
+.tablenav .actions select {
+  min-height: 40px;
+  height: 40px;
+  box-sizing: border-box;
+}
+
+.tablenav .actions .button,
+.tablenav .actions .button-secondary,
+.tablenav .actions .button-primary {
+  min-height: 40px;
+  height: 40px;
+  box-sizing: border-box;
+}
+
+.tablenav-pages .button,
+.tablenav-pages .tablenav-pages-navspan {
+  border-radius: var(--admin-radius-sm);
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--admin-border);
+  margin: 24px 0;
+}
+
+/* -------------------------------------------------------
+   Responsive
+------------------------------------------------------- */
+
+@media screen and (max-width: 782px) {
+  body.wp-admin {
+    font-size: 15px;
+  }
+
+  #wpcontent {
+    padding-left: 12px;
+  }
+
+  .wrap {
+    margin: 24px auto 0;
+  }
+
+  .wrap h1 {
+    font-size: 25px;
+  }
+
+  .wp-core-ui .button,
+  .wp-core-ui .button-secondary,
+  .wp-core-ui .button-primary {
+    min-height: 42px;
+  }
+
+  input[type="text"],
+  input[type="password"],
+  input[type="email"],
+  input[type="url"],
+  input[type="number"],
+  input[type="search"],
+  input[type="tel"],
+  input[type="date"],
+  input[type="datetime-local"],
+  textarea,
+  select {
+    min-height: 42px;
+    font-size: 16px;
+  }
+
+  select {
+    background-position:
+      calc(100% - 18px) 18px,
+      calc(100% - 13px) 18px;
+  }
+}
